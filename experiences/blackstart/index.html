@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081a18">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23081a18'/%3E%3Cpath d='m22 5-13 18h10l-2 12 14-20H21z' fill='%23d6b486'/%3E%3C/svg%3E">
+  <meta name="description" content="盖亚·黑启动：八分钟应急指挥挑战。隔离短路、建立供电、重启主堆，让一座城市重新呼吸。">
+  <title>盖亚 · 黑启动 — 应急指挥席</title>
+  <link rel="stylesheet" href="styles.css?v=2187G1">
+  <link rel="stylesheet" href="../../assets/css/music.css?v=2187G1">
+  <script defer src="../../assets/js/music.js?v=2187G1" data-music-track="blackstart" data-music-label="盖亚 · 黑启动"></script>
+  <script defer src="../../assets/vendor/three.min.js"></script>
+  <script defer src="../../assets/js/materials.js?v=2187G1"></script>
+  <script defer src="../../assets/js/gaia-model.js?v=2187G1"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#controlConsole">跳到操作控制台</a>
+  <div class="station">
+    <header class="masthead">
+      <a class="back" href="../../index.html#experiences" aria-label="返回陆行舰队体验入口"><span aria-hidden="true">↖</span> 陆行舰队<span class="back-en"> / EXPERIENCES</span></a>
+      <div class="station-id"><span class="signal-dot"></span> GX—01 <span>应急指挥席 / 01</span></div>
+      <div class="header-tools"><button id="guideToggle" type="button" aria-pressed="true">引导 <span id="guideMark">开</span></button><button id="soundToggle" type="button" aria-pressed="false" aria-label="开启提示音">提示音 <span id="soundMark">关</span></button></div>
+    </header>
+
+    <section class="mission-heading" aria-labelledby="missionTitle">
+      <div class="mission-title"><p class="eyebrow">GAIA / EMERGENCY BLACKSTART</p><h1 id="missionTitle">盖亚<span class="title-slash">/</span>黑启动<span class="title-dot">.</span></h1><p class="mission-subtitle">让一座城市，重新呼吸。</p></div>
+      <div class="mission-clock"><span class="eyebrow" id="clockLabel">交接倒计时</span><div><strong id="clock">08:00</strong><span>/ 08:00</span></div><p id="missionStatus">等待指挥权移交</p></div>
+      <div class="time-controls"><div class="play-controls"><button id="pauseButton" type="button" aria-label="暂停模拟">Ⅱ <span>暂停</span></button><div class="speed-control" role="group" aria-label="模拟倍率"><button type="button" data-speed="1" aria-pressed="true">1×</button><button type="button" data-speed="2" aria-pressed="false">2×</button><button type="button" data-speed="4" aria-pressed="false">4×</button></div></div><div class="save-controls"><button id="saveButton" type="button">保存</button><button id="loadButton" type="button">恢复</button><button id="restartButton" type="button">重开 ↺</button></div></div>
+    </section>
+
+    <section class="telemetry" aria-label="实时资源与功率">
+      <div class="meter" id="batteryMeter"><div class="meter-top"><span>备用电池</span><small id="batteryRate">待机</small></div><div class="meter-value"><strong id="batteryValue">84</strong><span>%</span><svg viewBox="0 0 52 25" aria-hidden="true"><path d="M2 4h43v17H2zM46 9h4v7"/><path id="batteryIcon" d="M7 8h30v9H7z"/></svg></div><div class="meter-track"><i id="batteryBar"></i></div></div>
+      <div class="meter" id="powerMeter"><div class="meter-top"><span>母线功率</span><small id="powerReserve">电池支撑</small></div><div class="meter-value"><strong id="powerValue">0</strong><span>MW <em id="powerLoad">/ 12 负载</em></span></div><div class="power-key"><i></i><span>发电</span><b id="powerMargin">备用 +16 MW</b></div></div>
+      <div class="meter" id="heatMeter"><div class="meter-top"><span>堆舱温度</span><small>88° 保护停堆</small></div><div class="meter-value"><strong id="heatValue">48</strong><span>°C</span><span class="meter-threshold">≤72° 交接</span></div><div class="meter-track"><i id="heatBar"></i></div></div>
+      <div class="meter" id="oxygenMeter"><div class="meter-top"><span>可用氧储备</span><small>归一化储量</small></div><div class="meter-value"><strong id="oxygenValue">84</strong><span>%</span><span class="meter-threshold">≥55% 交接</span></div><div class="meter-track"><i id="oxygenBar"></i></div></div>
+    </section>
+
+    <ol class="sequence" id="sequence" aria-label="黑启动六阶段">
+      <li data-stage="isolated"><b>01</b><span>隔离短路</span><i></i></li><li data-stage="emergency"><b>02</b><span>应急供电</span><i></i></li><li data-stage="cooling"><b>03</b><span>冷却灌注</span><i></i></li><li data-stage="zones"><b>04</b><span>分区合闸</span><i></i></li><li data-stage="reactor"><b>05</b><span>重启主堆</span><i></i></li><li data-stage="life"><b>06</b><span>生命稳定</span><i></i></li>
+    </ol>
+
+    <main class="workbench">
+      <section class="ship-bay" aria-labelledby="shipHeading">
+        <div class="section-head"><div><span class="eyebrow">VESSEL / LIVE SECTION</span><h2 id="shipHeading">城市级生命体</h2></div><div class="view-modes" role="group" aria-label="舰体显示模式"><button id="view3D" type="button" aria-pressed="true">三维舰体</button><button id="viewSchematic" type="button" aria-pressed="false">系统剖面</button></div></div>
+        <div class="vessel-stage" id="vesselStage"><div id="modelMount" role="img" aria-label="盖亚巨舰剖切模型，灯光随供电恢复"></div><div class="stage-coordinates" aria-hidden="true"><span>GAIA / 8,500 M</span><span>SECTION A—A / LIVE</span></div><div class="stage-reticle" aria-hidden="true"></div><p class="model-note" id="modelNote">剖切层已开启 · 拖动调整方位</p><div class="stage-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="schematic-caption" id="schematicCaption" hidden><b>双脊生命供电总线</b><span>选择下方舱段，直接操作其断路器与设备。</span></div></div>
+        <div class="map-heading"><span><i class="tiny-cross">＋</i> 可操作舰内剖面</span><small>点选舱段 / 键盘 1–8</small></div>
+        <div id="sectionMap" class="section-map"></div>
+        <div class="map-legend"><span><i class="legend-light"></i> 已送电</span><span><i class="legend-dark"></i> 待恢复</span><span><i class="legend-fault"></i> 故障 / 需处置</span><small id="selectionCaption">已选择：损管总线</small></div>
+      </section>
+
+      <section class="console" id="controlConsole" aria-labelledby="consoleHeading" tabindex="-1">
+        <div class="section-head console-heading"><div><span class="eyebrow">ENGINEERING / CONTROL</span><h2 id="consoleHeading">损管总线</h2></div><span class="console-index" id="consoleIndex">01 / 08</span></div>
+        <nav class="console-tabs" id="consoleTabs" aria-label="子系统操作面板"></nav>
+        <div id="panelContent" class="panel-content"></div>
+        <div class="action-feedback" id="actionFeedback" role="status" aria-live="polite">选择情景并接管指挥后，控制台将接入应急母线。</div>
+        <aside class="guide" id="guide"><div><span class="eyebrow">下一条建议 / ADVISORY</span><button id="followGuide" type="button" aria-label="定位建议对应的操作面板">定位 ↗</button></div><h3 id="guideTitle">你拥有八分钟</h3><p id="guideText">隔离、冷却、供电。每次选择都在改变这座城市的余量。</p></aside>
+      </section>
+    </main>
+
+    <section class="records" aria-label="指标和事件时间线">
+      <div class="timeline"><div class="section-head"><div><span class="eyebrow">TELEMETRY / FLIGHT RECORDER</span><h2>黑暗中的每一步</h2></div><button id="replayToggle" type="button" aria-pressed="false">回放时间线 ↗</button></div><div class="chart-legend"><span><i class="battery-color"></i> 电池 %</span><span><i class="heat-color"></i> 温度 °C</span><span><i class="oxygen-color"></i> 氧储备 %</span><small id="timelineMode">实时记录 · 每 2 秒采样</small></div><canvas id="timelineCanvas" aria-label="电池、温度与氧储备随模拟时间变化" role="img"></canvas><div class="replay-controls" id="replayControls" hidden><button id="replayPlay" type="button" aria-label="自动播放回放">播放</button><input id="replayRange" type="range" min="0" max="0" value="0" step="1" aria-label="回放采样点"><output id="replayTime">00:00</output><button id="replayExit" type="button">返回现场</button></div><p class="replay-description" id="replayDescription">回放会暂停现场，可查看每个采样点的资源、舱段恢复与此前发生的事件。</p></div>
+      <div class="event-recorder"><div class="event-heading"><span class="eyebrow">EVENT LOG / 操作与故障</span><span id="eventCount">000</span></div><ol class="event-log" id="eventLog" aria-label="事件记录"></ol></div>
+    </section>
+    <footer class="station-footer"><span>GX—01 / THE CITY MUST GO ON</span><span id="storageStatus">本机自动存档 · 无网络依赖</span><button id="helpButton" type="button">操作手册 ?</button></footer>
+  </div>
+
+  <dialog id="briefingDialog" class="briefing-dialog" aria-labelledby="briefingTitle">
+    <form method="dialog"><button class="dialog-close" id="briefingClose" aria-label="关闭情景选择" value="cancel">×</button></form>
+    <div class="briefing-top"><span class="eyebrow">GX—01 / BLACKSTART PROTOCOL</span><span class="briefing-badge">交接窗 08:00</span></div>
+    <h2 id="briefingTitle">全舰熄灯。<br>你是最后一个<br><em>仍在工作的开关。</em></h2>
+    <p class="briefing-lede">在电池耗尽之前，隔离故障，建立应急供电，重启主堆。<br>再把灯光，一段一段交还给这座城市。</p>
+    <fieldset id="scenarioChoices"><legend>选择本次应急情景</legend></fieldset>
+    <div class="briefing-facts"><span><b>8</b> 分钟模拟时间</span><span><b>3</b> 处生命节点</span><span><b>2</b> 组应急氧罐</span><span><b>1–4×</b> 可调倍率</span></div>
+    <div class="briefing-actions"><button class="primary" id="startButton" type="button">接管应急指挥 <span>→</span></button><button id="resumeButton" type="button" hidden>恢复本机任务 ↗</button></div><p class="briefing-bottom">任务允许多条路线。提示会解释约束；暂停时仍可操作。切换标签页自动冻结。</p>
+  </dialog>
+
+  <dialog id="endingDialog" class="ending-dialog" aria-labelledby="endingTitle"><form method="dialog"><button class="dialog-close" aria-label="关闭交接报告">×</button></form><p class="eyebrow">GX—01 / HANDOVER REPORT</p><div class="report-seal" id="endingSeal">01</div><p class="ending-code" id="endingCode">MISSION COMPLETE</p><h2 id="endingTitle">城市重新呼吸</h2><p id="endingText"></p><div class="report-metrics" id="endingMetrics"></div><div class="briefing-actions"><button class="primary" type="button" id="endingReplay">查看完整时间线 →</button><button type="button" id="endingRestart">再次接管 ↺</button></div></dialog>
+
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle"><form method="dialog"><button class="dialog-close" aria-label="关闭操作手册">×</button></form><p class="eyebrow">FIELD MANUAL / 现场手册</p><h2 id="helpTitle">让电先到该去的地方。</h2><ol><li><b>隔离故障</b>：短路支路必须先隔离；损管只做一件事，但电气操作可并行。</li><li><b>先建立供电与冷却</b>：辅机 32 秒起动，经济档 26 MW / 强档 44 MW。冷却全速 12 MW / 低速 6 MW，灌注至 95% 才能点火。</li><li><b>选择点火路线</b>：强档辅机 + 常规电池可供“居住 + 医疗”；经济档辅机 + 脉冲桥接 + 低速泵也可启动。分区并非越早全开越好。</li><li><b>主堆启动 132 秒</b>：瞬态峰值 34 MW。保留 18% 电池备用，舱温 ≤62°C 才能点火；运行时 88°C 自动停堆。</li><li><b>完成生命交接</b>：居住、生物圈、医疗恢复度均 ≥80%，氧储备 ≥55%，温度 ≤72°C，发电 ≥负载，连续稳定 60 秒并维持至 08:00。档案 ≥80%、电池 ≥35% 且无停堆，可获得完整结局。</li><li><b>二次故障</b>：清理进气、反冲洗冷却或封堵失压，注意事件日志。应急泄热 −15°C 但耗氧 8%；氧罐每组补充 16%。</li></ol><p>仪表为任务尺度的归一化工程模拟。氧储备并非大气氧浓度；资源守恒、功率约束与先后联锁均实际运行。</p><div class="keyboard-help"><span>空格：暂停</span><span>1–8：切换面板</span><span>H：引导</span><span>M：静音</span><span>Tab / Enter：操作</span></div></dialog>
+  <noscript><div class="noscript">本挑战需要 JavaScript 来运行模拟与交互。<a href="../../index.html#experiences">返回舰队</a></div></noscript>
+</body>
+</html>

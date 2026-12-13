@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102a2c">
+  <meta name="description" content="走进方舟的人居甲板：一段可步行、可聆听、可记录的舰内日常。">
+  <title>走进方舟 · 航行中的日常</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2712%27%20fill=%27%23102a2c%27%2F%3E%3Cpath%20d=%27M32%2010%2038%2026%2054%2032%2038%2038%2032%2054%2026%2038%2010%2032%2026%2026Z%27%20fill=%27%23bf8e63%27%2F%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="ark.css">
+  <link rel="stylesheet" href="../../assets/css/music.css">
+  <script defer src="../../assets/js/music.js" data-music-track="ark" data-music-label="方舟 · 日常航行"></script>
+  <script defer src="../../assets/vendor/three.min.js"></script>
+  <script defer src="../../assets/js/data.js"></script>
+  <script defer src="../../assets/js/ship-models.js"></script>
+  <script defer src="ark-logic.js"></script>
+  <script defer src="ark.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#text-tour">使用文字参观</a>
+  <header class="masthead">
+    <a class="back-link" href="../../index.html#experiences" aria-label="返回舰队体验入口"><span aria-hidden="true">↖</span><span>返回舰队</span></a>
+    <a class="life-link" href="../../index.html#life">舰上生活</a>
+    <div class="identity"><span class="brand-symbol" aria-hidden="true">✦</span><div><strong>走进方舟</strong><span>AEGIS / LIFE ABOARD</span></div></div>
+    <div class="header-actions"><span class="hull-tag">LSS—01 <i></i> 人居甲板</span><button type="button" id="journal-open" class="header-button">航行手记 <b id="journal-count">0/4</b></button><button type="button" id="settings-open" class="icon-button" aria-label="打开视角、声音和操作设置">☷</button></div>
+  </header>
+  <main id="experience">
+    <section class="viewport" id="viewport" aria-label="方舟舰内步行场景">
+      <canvas id="ark-canvas" tabindex="0" aria-label="三维舱室。WASD移动、按住Shift疾跑、方向键或拖动转向、E交互。触屏可切换疾跑。可在设置中切换文字参观。"></canvas>
+      <div class="scene-grain" aria-hidden="true"></div>
+      <div class="coordinates" aria-hidden="true">TERRA—AEGIS / DECK 07 <span>2187.09.29</span></div>
+      <div class="room-card">
+        <p class="eyebrow"><span id="room-code">01</span> / HABITAT DECK</p>
+        <h1 id="room-name">观景长廊</h1><p id="room-description">听履带低鸣，看护航舰从荒原的晨光里驶过。</p>
+        <button type="button" id="task-open" class="task-status"><span class="progress-track"><span id="task-progress"></span></span><span id="task-label">今日参观 · 0 / 7</span><span aria-hidden="true">↗</span></button>
+      </div>
+      <aside class="map-card" id="mini-map" aria-label="甲板地图和房间快捷导航">
+        <div class="map-heading"><span>生活甲板 / 平面图</span><button type="button" id="map-open" aria-label="打开地图说明">↗</button></div>
+        <svg class="deck-map" viewBox="0 0 300 80" role="img" aria-labelledby="deck-map-title">
+          <title id="deck-map-title">四个舱室沿中央通道依次相连，左为观景长廊，右为动力观察室。铜点代表你。</title>
+          <path class="map-link" d="M30 36H270"/><path class="map-room" d="M8 14L17 5H60L69 14V58L60 67H17L8 58Z M82 14L91 5H134L143 14V58L134 67H91L82 58Z M156 14L165 5H208L217 14V58L208 67H165L156 58Z M230 14L239 5H282L291 14V58L282 67H239L230 58Z"/>
+          <text x="38" y="39">01</text><text x="112" y="39">02</text><text x="186" y="39">03</text><text x="260" y="39">04</text><circle id="map-dot" cx="23" cy="41" r="4"/><path id="map-direction" d="M0-6L3 1H-3Z"/>
+        </svg>
+        <nav class="room-nav" aria-label="房间快捷导航"><button type="button" data-travel="promenade" aria-label="前往观景长廊">观景廊</button><button type="button" data-travel="greenhouse" aria-label="前往种源温室">温室</button><button type="button" data-travel="mess" aria-label="前往第七码头食堂">食堂</button><button type="button" data-travel="engine" aria-label="前往动力观察室">动力舱</button></nav>
+        <span class="map-note">铜点为当前位置 · 点房间可快捷抵达</span>
+      </aside>
+      <div class="crosshair" id="crosshair" aria-hidden="true"><i></i></div>
+      <div class="interaction-hud" id="interaction-hud"><span class="interaction-kicker" id="interaction-kicker">沿着暖铜灯带，走进今天的日常</span><button type="button" id="interact-button" disabled><kbd>E</kbd><span id="interaction-title">靠近发光的记录台</span><span aria-hidden="true">↗</span></button><span id="interaction-distance">四间舱室 · 四份记录 · 一段共同航行</span></div>
+      <div class="desktop-controls"><span><kbd>W A S D</kbd> 移动 · <kbd>Shift</kbd> 按住疾跑</span><span><kbd>↑ ↓ ← →</kbd> / 拖动转向 · 滚轮缩放</span><span><kbd>E</kbd> 交互</span><button type="button" id="lock-button">自由鼠标视角</button></div>
+      <span id="locomotion-status" class="locomotion-status" role="status" aria-live="polite">步行 · 2.25 m/s</span>
+      <div class="view-controls"><button type="button" id="fov-open" aria-label="调整视角；滚轮缩放"><span id="fov-value">视角 70°</span></button><button type="button" id="view-reset">复位视线</button><button type="button" id="lighting-button" aria-pressed="false">☼ 日间</button><button type="button" id="audio-button" aria-pressed="false">♫ 开启环境声</button></div>
+      <div class="mobile-movement" id="mobile-movement" aria-label="虚拟方向控制"><span>移动 / 疾跑</span><button type="button" data-move="forward" class="move-forward" aria-label="向前移动">↑</button><button type="button" data-move="left" class="move-left" aria-label="向左移动">←</button><button type="button" data-move="back" class="move-back" aria-label="向后移动">↓</button><button type="button" data-move="right" class="move-right" aria-label="向右移动">→</button><button type="button" id="sprint-button" class="sprint-button" aria-pressed="false" aria-label="切换疾跑，当前步行">⇧ 切换疾跑</button></div>
+      <div class="mobile-look-hint" aria-hidden="true">拖动画面转向</div>
+      <button type="button" id="mobile-map-open" class="mobile-map-button" aria-label="打开房间地图与快捷导航">⌘ 地图 / 导航</button>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="loading" id="loading" role="status"><span class="loading-mark">✦</span><p>正在点亮人居甲板</p></div>
+    </section>
+    <section id="text-tour" class="text-tour" hidden aria-labelledby="text-tour-title">
+      <div class="text-tour-intro"><p class="eyebrow">ACCESSIBLE DECK LOG</p><h1 id="text-tour-title">以文字，走进方舟</h1><p id="fallback-reason">当前使用文字参观。四处记录与设施交互均可阅读，进度与三维模式共用。</p><button type="button" id="try-3d">返回三维参观</button></div>
+      <nav class="text-room-nav" aria-label="文字模式房间导航"><button type="button" data-travel="promenade">01 观景廊</button><button type="button" data-travel="greenhouse">02 温室</button><button type="button" data-travel="mess">03 食堂</button><button type="button" data-travel="engine">04 动力舱</button></nav>
+      <div id="text-rooms"></div>
+    </section>
+  </main>
+  <dialog id="briefing" class="briefing-dialog" aria-labelledby="briefing-title">
+    <div class="briefing-art" aria-hidden="true"><span>07</span><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-ship"></div><p>THERE IS A CITY<br>STILL ON ITS WAY.</p></div>
+    <div class="briefing-copy"><p class="eyebrow">LSS—01 / 方舟人居甲板</p><h2 id="briefing-title">城市在移动，<br><em>今天照常生活。</em></h2><p>把脚步放慢一点。去窗前看看护航舰，为温室浇一次水，读一张食堂布告，再听听动力舱的心跳。</p><p class="tour-facts"><span>约 5—10 分钟</span><span>四处记录</span><span>本机自动存档</span></p><div class="briefing-route"><span>01 观景</span><i></i><span>02 温室</span><i></i><span>03 食堂</span><i></i><span>04 动力</span></div><p id="resume-note" class="resume-note" hidden>发现上一次的航行记录，将从原位置继续。</p><button type="button" id="enter-audio" class="primary-button">开启环境声，进入方舟 <span>↗</span></button><button type="button" id="enter-quiet" class="quiet-button">进入参观 · 不开环境声</button><p class="briefing-hint">桌面 WASD 移动 · 按住 Shift 疾跑 · E 交互<br>触屏使用左下方向键与“切换疾跑”，拖动画面转向<br>配乐可用独立音符控件暂停、静音或调音量</p></div>
+  </dialog>
+  <dialog id="reader-dialog" class="reader-dialog" aria-labelledby="reader-title"><button type="button" class="dialog-close" data-close aria-label="关闭记录">×</button><div class="reader-layout"><aside class="reader-aside"><span class="large-glyph" aria-hidden="true">✦</span><p>ARK / DAILY LIFE</p><span id="reader-index">01</span><div class="reader-line"></div><p id="reader-location">观景长廊</p></aside><article class="reader-article"><p class="eyebrow" id="reader-kicker"></p><h2 id="reader-title"></h2><p class="reader-author" id="reader-author"></p><div id="reader-content"></div><button type="button" id="reader-action" class="primary-button">收进航行手记 <span>＋</span></button><p id="reader-feedback" role="status"></p></article></div></dialog>
+  <dialog id="journal-dialog" class="journal-dialog" aria-labelledby="journal-title"><button type="button" class="dialog-close" data-close aria-label="关闭手记">×</button><p class="eyebrow">A CITY IN MOTION / YOUR FIELD NOTES</p><h2 id="journal-title">今日航行手记</h2><p id="journal-intro">带回四份记录，完成三次日常观察，最后在动力观察室编订手记。</p><div id="journal-checklist" class="journal-checklist"></div><div id="journal-finale" class="journal-finale" hidden></div><button type="button" id="finish-journal" class="primary-button" disabled>尚有未完成的日常</button><p class="storage-status" id="storage-status">进度仅保存在本机浏览器，可在设置中重置。</p></dialog>
+  <dialog id="map-dialog" class="map-dialog" aria-labelledby="map-title"><button type="button" class="dialog-close" data-close aria-label="关闭地图">×</button><p class="eyebrow">DECK 07 / VISITOR ROUTE</p><h2 id="map-title">一条通道，四种日常</h2><p>四舱沿东西向中央通道相连；穿过有编号的气密门框即可步行到下一舱。窗户位于北侧，暖铜灯带标出中央通行区。</p><div id="map-room-list" class="map-room-list"></div><div class="map-legend"><span><b>✦</b> 发光铜标：记录 / 交互</span><span><b>●</b> 铜点：你的位置</span><span><b>↗</b> 快捷抵达：放在安全通道内</span></div><p class="muted-copy">移动不会跨越桌椅、种植槽、舱壁或动力围栏。若迷失方向，可选择房间快捷导航或“复位视线”。</p></dialog>
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title"><button type="button" class="dialog-close" data-close aria-label="关闭设置">×</button><p class="eyebrow">COMFORT & CONTROLS</p><h2 id="settings-title">用舒服的方式航行</h2><label class="range-label" for="fov-range">视角 FOV <output id="fov-output">70°</output></label><input type="range" id="fov-range" min="50" max="90" step="1" value="70"><p class="setting-help">较低视角更聚焦，较高视角能看到更多舱室。步行与疾跑都不强制改变视角，也不使用镜头晃动。</p><label class="range-label" for="volume-range">环境声音量 <output id="volume-output">35%</output></label><input type="range" id="volume-range" min="0" max="100" step="1" value="35"><div class="setting-row"><button type="button" id="sound-enable">点击开启环境声</button><button type="button" id="mute-button" aria-pressed="false">静音</button></div><label class="check-label"><input type="checkbox" id="reduced-motion">简化动态（停止窗外移动、蒸汽与磁环动画）</label><div class="settings-instructions"><p><b>桌面</b> WASD 平移；按住 Shift 疾跑（1.85×），松开恢复步行；斜向不加速。方向键上下俯仰、左右转向；拖动画面自由看；E 操作最近的发光设施。</p><p><b>触屏</b> 按住方向键移动；点击“切换疾跑”后按方向键快走，再点恢复步行。可边走边拖动画面；点击下方交互按钮。打开弹窗、切换房间或离开页面都会取消疾跑。地图内可快捷导航。</p><p><b>鼠标锁定</b> 可选“自由鼠标视角”，按 Esc 随时释放。弹窗开启时也会释放。</p></div><div class="setting-row"><button type="button" id="text-mode-button">使用文字参观</button><button type="button" id="reset-progress" class="danger-button">重置本机进度</button></div><div id="reset-confirmation" class="reset-confirmation" hidden><p>清除四处记录、设施行动与完成状态，并回到观景长廊？</p><button type="button" id="reset-confirm">确认重置</button><button type="button" id="reset-cancel">保留进度</button></div><p id="motion-note" class="setting-help"></p></dialog>
+  <noscript><div class="noscript"><h1>走进方舟需要 JavaScript</h1><p>四个舱室依次是观景长廊、种源温室、第七码头食堂和动力观察室。启用 JavaScript 后可使用三维或无 WebGL 文字参观。</p><a href="../../index.html#life">返回舰队生活</a></div></noscript>
+</body>
+</html>
